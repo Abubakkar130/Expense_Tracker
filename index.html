@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker and Budget Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+    <button type="button" onclick="logout()">Logout</button>
+
+        <h1>Expense Tracker</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#add-expense">Add Expense</a>
+            <a href="#expenses">View Expenses</a>
+            <a href="#budget">Budget</a>
+            <a href="#report">Report</a>
+        </nav>
+    </header>
+
+    <main id="home">
+
+        <h2>Manage Your Money Wisely</h2>
+        <p>Track your daily expenses and manage your monthly budget.</p>
+
+        <section class="summary">
+            <div class="card">
+                <h3>Monthly Budget</h3>
+                <h2 id="totalBudget">Rs. 0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Expenses</h3>
+                <h2 id="totalExpenses">Rs. 0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Remaining Balance</h3>
+                <h2 id="remainingBalance">Rs. 0</h2>
+            </div>
+        </section>
+
+        <section id="budget">
+            <h2>Set Monthly Budget</h2>
+            <form id="budgetForm">
+                <input type="number" id="budgetAmount"
+                    placeholder="Enter Monthly Budget" required>
+                <button type="submit">Set Budget</button>
+            </form>
+        </section>
+
+        <section id="add-expense">
+            <h2>Add New Expense</h2>
+
+            <form id="expenseForm">
+                <input type="text" id="expenseTitle"
+                    placeholder="Expense Title" required>
+
+                <input type="number" id="expenseAmount"
+                    placeholder="Amount" min="1" required>
+
+                <select id="expenseCategory" required>
+                    <option value="">Select Category</option>
+                    <option>Food</option>
+                    <option>Shopping</option>
+                    <option>Transport</option>
+                    <option>Education</option>
+                    <option>Bills</option>
+                    <option>Other</option>
+                </select>
+
+                <input type="date" id="expenseDate" required>
+
+                <button type="submit">Add Expense</button>
+            </form>
+        </section>
+
+        <section id="expenses">
+            <h2>Expense History</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="expenseList">
+                </tbody>
+            </table>
+        </section>
+
+        <section id="report">
+            <h2>Expense Report</h2>
+            <p>Total Expenses: <span id="reportTotal">Rs. 0</span></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Expense Tracker and Budget Planner</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
